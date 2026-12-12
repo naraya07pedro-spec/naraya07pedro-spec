@@ -23,7 +23,7 @@ uv sync --locked
 REQUIRE_POSTGRES_TESTS=1 uv run --locked pytest -q tests/failure_injection/test_process_death.py::test_real_process_exit_after_external_success
 ```
 
-The test starts a local sandbox provider and a worker subprocess. It checks that the worker exits with code 73, the execution is still marked `TOOL_EXECUTING`, and the provider has recorded one notification. After lease expiry, recovery and reconciliation return the execution to `CREATED` with the provider's effect count still at one. This uses a fake model and sends no real notifications. It is separate from the database backup/restore drill, and the exact command above has not been rerun for this profile draft.
+The test starts a local sandbox provider and a worker subprocess. It checks that the worker exits with code 73, the execution is still marked `TOOL_EXECUTING`, and the provider has recorded one notification. After lease expiry, recovery and reconciliation return the execution to `CREATED` with the provider's effect count still at one. This uses a fake model and sends no real notifications. It is separate from the database backup/restore drill. The [13 November 2026 GitHub Actions verification log](https://github.com/naraya07pedro-spec/agent-runtime-python/actions/runs/43427999254/job/131894101227) records both tests in `test_process_death.py` passing within the 263-test PostgreSQL run at this revision. The single-test command above has not been rerun for this profile draft.
 
 ## Established projects: exact-revision reviewer paths
 
