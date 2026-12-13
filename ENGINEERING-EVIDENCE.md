@@ -29,6 +29,10 @@ The test starts a local sandbox provider and a worker subprocess. It checks that
 
 Start with the [pinned reliability walkthrough](https://github.com/naraya07pedro-spec/production-integration-reference/blob/e7f7bf68b24beb675557c04e09f7064d411f5dae/docs/RELIABILITY-REVIEW.md), then review the [PostgreSQL contention test](https://github.com/naraya07pedro-spec/production-integration-reference/blob/e7f7bf68b24beb675557c04e09f7064d411f5dae/tests/db/postgres.test.ts): twelve concurrent attempts share one event identity. The test checks that one attempt reaches the mock downstream. The walkthrough also distinguishes this from a downstream success followed by a failed local write, which stays reserved for reconciliation. This is synthetic test evidence, not a production or exactly-once claim.
 
+## Follow an offline edit into a conflict
+
+Start with the [offline-reload capture](https://github.com/naraya07pedro-spec/fieldsync/blob/5a3e685e2c9af4fd8cb2bc5cc8c9b228f0251ac1/docs/demo/02-offline-queue-after-reload.png) and the [reconnect capture](https://github.com/naraya07pedro-spec/fieldsync/blob/5a3e685e2c9af4fd8cb2bc5cc8c9b228f0251ac1/docs/demo/03-conflict-after-reconnect.png). In the [recorded browser scenario](https://github.com/naraya07pedro-spec/fieldsync/blob/5a3e685e2c9af4fd8cb2bc5cc8c9b228f0251ac1/tests/field.spec.ts), Blair queues two edits offline and reloads; Alex edits the same task in a separate browser. Reconnect shows both task versions while the unrelated edit syncs. A clean browser session then [recovers the conflict from the server](https://github.com/naraya07pedro-spec/fieldsync/blob/5a3e685e2c9af4fd8cb2bc5cc8c9b228f0251ac1/docs/demo/06-server-conflict-on-clean-profile.png) and resolves it with “Use my edit.” This uses synthetic users and simulated offline mode, not real devices or production data.
+
 ## Established projects: exact-revision reviewer paths
 
 | Flagship / scope | Source and negative scenario | Executed verification | What this does **not** prove |
