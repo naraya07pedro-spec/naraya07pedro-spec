@@ -12,7 +12,7 @@ I build web applications and the APIs, data systems and automation behind them, 
 | --- | --- | --- |
 | Full-stack / frontend | [FieldSync browser walkthrough](https://github.com/naraya07pedro-spec/fieldsync/blob/5a3e685e2c9af4fd8cb2bc5cc8c9b228f0251ac1/docs/demo.md) | An offline edit survives reload; a conflict is visible when the browser reconnects. |
 | Backend / applied AI | [Reproduce the Agent Runtime worker-crash scenario](ENGINEERING-EVIDENCE.md#reproduce-one-worker-crash-scenario) · [Test source](https://github.com/naraya07pedro-spec/agent-runtime-python/blob/976d2d8f39133fb6f2c1f5bbe194d0222014eb00/tests/failure_injection/test_process_death.py) | A worker can die after an external action succeeds; recovery must not repeat the action. |
-| API integration / automation | [Production Integration Reference reliability review](https://github.com/naraya07pedro-spec/production-integration-reference/blob/e7f7bf68b24beb675557c04e09f7064d411f5dae/docs/RELIABILITY-REVIEW.md) | A signed webhook reserves an event before side effects and treats ambiguous outcomes separately. |
+| API integration / automation | [Review a webhook race](ENGINEERING-EVIDENCE.md#review-a-webhook-race) | A PostgreSQL test checks that 12 concurrent attempts reach the mock downstream only once. |
 
 The links point to fixed revisions of synthetic demos or tests, not client production systems.
 
