@@ -25,6 +25,10 @@ REQUIRE_POSTGRES_TESTS=1 uv run --locked pytest -q tests/failure_injection/test_
 
 The test starts a local sandbox provider and a worker subprocess. It checks that the worker exits with code 73, the execution is still marked `TOOL_EXECUTING`, and the provider has recorded one notification. After lease expiry, recovery and reconciliation return the execution to `CREATED` with the provider's effect count still at one. This uses a fake model and sends no real notifications. It is separate from the database backup/restore drill. The [13 November 2026 GitHub Actions verification log](https://github.com/naraya07pedro-spec/agent-runtime-python/actions/runs/43427999254/job/131894101227) records both tests in `test_process_death.py` passing within the 263-test PostgreSQL run at this revision. The single-test command above has not been rerun for this profile draft.
 
+## Review a webhook race
+
+Start with the [pinned reliability walkthrough](https://github.com/naraya07pedro-spec/production-integration-reference/blob/e7f7bf68b24beb675557c04e09f7064d411f5dae/docs/RELIABILITY-REVIEW.md), then review the [PostgreSQL contention test](https://github.com/naraya07pedro-spec/production-integration-reference/blob/e7f7bf68b24beb675557c04e09f7064d411f5dae/tests/db/postgres.test.ts): twelve concurrent attempts share one event identity. The test checks that one attempt reaches the mock downstream. The walkthrough also distinguishes this from a downstream success followed by a failed local write, which stays reserved for reconciliation. This is synthetic test evidence, not a production or exactly-once claim.
+
 ## Established projects: exact-revision reviewer paths
 
 | Flagship / scope | Source and negative scenario | Executed verification | What this does **not** prove |
