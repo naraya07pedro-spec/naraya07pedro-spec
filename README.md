@@ -47,7 +47,7 @@ Also: [Full-Stack AI Operations Console](https://github.com/naraya07pedro-spec/f
 
 ## Professional work
 
-Freelance Full-Stack Engineer since July 2026, self-taught for 4 years before that, building client websites, web applications and business automation. Selected public websites: [Geget Gigit](https://gegetgigit.com), [Prestige Autodetailing](https://prestigeautodetailing.id), [DaddySuperClean](https://daddysuperclean.com), [Rerotian Solo](https://rerotiansolo.netlify.app). Personal project: [WellnessHubID](https://github.com/naraya07pedro-spec/wellnesshubid).
+Freelance Full-Stack Engineer since July 2026, self-taught for 4 years before that, building client websites, web applications and business automation. Selected public websites: [Geget Gigit](https://gegetgigit.com), [Prestige Autodetailing](https://prestigeautodetailing.id), DaddySuperClean (standalone mobile price list with phone and WhatsApp links, not the main site), [Rerotian Solo](https://rerotiansolo.netlify.app). Personal project: [WellnessHubID](https://github.com/naraya07pedro-spec/wellnesshubid).
 
 [Client work and evidence scope](CLIENT-WORK.md) describes the PT Geget Gigit and EZUmrah engagements separately from public reference implementations.
 
