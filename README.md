@@ -6,6 +6,16 @@ I build web applications and the APIs, data systems and automation behind them, 
 
 [Portfolio](https://evannaraya.com/) · [CV](https://evannaraya.com/cv/) · [LinkedIn](https://www.linkedin.com/in/evannaraya) · [Email](mailto:evannarayahp@gmail.com)
 
+## Start with the evidence for your role
+
+| If you're hiring for | Start here | What you can verify |
+| --- | --- | --- |
+| Full-stack / frontend | [Follow one offline edit into a conflict](ENGINEERING-EVIDENCE.md#follow-an-offline-edit-into-a-conflict) | See the queued edit survive reload, both versions appear on reconnect, and the conflict recover in a fresh browser. |
+| Backend / applied AI | [Reproduce the Agent Runtime worker-crash scenario](ENGINEERING-EVIDENCE.md#reproduce-one-worker-crash-scenario) · [Test source](https://github.com/naraya07pedro-spec/agent-runtime-python/blob/976d2d8f39133fb6f2c1f5bbe194d0222014eb00/tests/failure_injection/test_process_death.py) | A worker can die after an external action succeeds; recovery must not repeat the action. |
+| API integration / automation | [Review a webhook race](ENGINEERING-EVIDENCE.md#review-a-webhook-race) | A PostgreSQL test checks that 12 concurrent attempts reach the mock downstream only once. |
+
+The links point to fixed revisions of synthetic demos or tests, not client production systems.
+
 ## Selected engineering projects
 
 Public, runnable engineering references with synthetic data, documented architecture and reproducible review paths.
@@ -37,7 +47,7 @@ Also: [Full-Stack AI Operations Console](https://github.com/naraya07pedro-spec/f
 
 ## Professional work
 
-Freelance Full-Stack Engineer since July 2026, self-taught for 4 years before that, building client websites, web applications and business automation. Selected public websites: [Geget Gigit](https://gegetgigit.com), [Prestige Autodetailing](https://prestigeautodetailing.id), [DaddySuperClean](https://daddysuperclean.com), [Rerotian Solo](https://rerotiansolo.netlify.app). Personal project: [WellnessHubID](https://github.com/naraya07pedro-spec/wellnesshubid).
+Freelance Full-Stack Engineer since July 2026, self-taught for 4 years before that, building client websites, web applications and business automation. Selected public websites: [Geget Gigit](https://gegetgigit.com), [Prestige Autodetailing](https://prestigeautodetailing.id), DaddySuperClean (standalone mobile price list with phone and WhatsApp links, not the main site), [Rerotian Solo](https://rerotiansolo.netlify.app). Personal project: [WellnessHubID](https://github.com/naraya07pedro-spec/wellnesshubid).
 
 [Client work and evidence scope](CLIENT-WORK.md) describes the PT Geget Gigit and EZUmrah engagements separately from public reference implementations.
 

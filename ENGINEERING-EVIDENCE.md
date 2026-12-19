@@ -14,6 +14,25 @@ The following three projects have merged implementations on the default branch. 
 
 **[Speed-to-Lead Engine](https://github.com/naraya07pedro-spec/speed-to-lead-engine)**, `4fa9bb1931a2e169dae5f884468231ce81902c38`, is a smaller, commercially oriented offline demo. [README](https://github.com/naraya07pedro-spec/speed-to-lead-engine/blob/4fa9bb1931a2e169dae5f884468231ce81902c38/README.md) and [architecture](https://github.com/naraya07pedro-spec/speed-to-lead-engine/blob/4fa9bb1931a2e169dae5f884468231ce81902c38/docs/architecture.md) describe signed intake, deduplication, urgency rules, escalation and optional adapters. Source and documentation checked; no independently rechecked CI run or live Twilio/HubSpot delivery claimed in this snapshot.
 
+## Reproduce one worker-crash scenario
+
+In a fresh checkout of [Agent Runtime at the reviewed revision](https://github.com/naraya07pedro-spec/agent-runtime-python/tree/976d2d8f39133fb6f2c1f5bbe194d0222014eb00), use Python 3.12+, uv and a disposable PostgreSQL database. Set `TEST_DATABASE_URL` to its `postgresql+asyncpg://` connection URL; the database name must end in `_test`. The fixtures truncate that database. Never point this command at a shared or production database.
+
+```sh
+uv sync --locked
+REQUIRE_POSTGRES_TESTS=1 uv run --locked pytest -q tests/failure_injection/test_process_death.py::test_real_process_exit_after_external_success
+```
+
+The test starts a local sandbox provider and a worker subprocess. It checks that the worker exits with code 73, the execution is still marked `TOOL_EXECUTING`, and the provider has recorded one notification. After lease expiry, recovery and reconciliation return the execution to `CREATED` with the provider's effect count still at one. This uses a fake model and sends no real notifications. It is separate from the database backup/restore drill. The [13 November 2026 GitHub Actions verification log](https://github.com/naraya07pedro-spec/agent-runtime-python/actions/runs/43427999254/job/131894101227) records both tests in `test_process_death.py` passing within the 263-test PostgreSQL run at this revision. The single-test command above has not been rerun for this profile draft.
+
+## Review a webhook race
+
+Start with the [pinned reliability walkthrough](https://github.com/naraya07pedro-spec/production-integration-reference/blob/e7f7bf68b24beb675557c04e09f7064d411f5dae/docs/RELIABILITY-REVIEW.md), then review the [PostgreSQL contention test](https://github.com/naraya07pedro-spec/production-integration-reference/blob/e7f7bf68b24beb675557c04e09f7064d411f5dae/tests/db/postgres.test.ts): twelve concurrent attempts share one event identity. The test checks that one attempt reaches the mock downstream. The walkthrough also distinguishes this from a downstream success followed by a failed local write, which stays reserved for reconciliation. This is synthetic test evidence, not a production or exactly-once claim.
+
+## Follow an offline edit into a conflict
+
+Start with the [offline-reload capture](https://github.com/naraya07pedro-spec/fieldsync/blob/5a3e685e2c9af4fd8cb2bc5cc8c9b228f0251ac1/docs/demo/02-offline-queue-after-reload.png) and the [reconnect capture](https://github.com/naraya07pedro-spec/fieldsync/blob/5a3e685e2c9af4fd8cb2bc5cc8c9b228f0251ac1/docs/demo/03-conflict-after-reconnect.png). In the [recorded browser scenario](https://github.com/naraya07pedro-spec/fieldsync/blob/5a3e685e2c9af4fd8cb2bc5cc8c9b228f0251ac1/tests/field.spec.ts), Blair queues two edits offline and reloads; Alex edits the same task in a separate browser. Reconnect shows both task versions while the unrelated edit syncs. A clean browser session then [recovers the conflict from the server](https://github.com/naraya07pedro-spec/fieldsync/blob/5a3e685e2c9af4fd8cb2bc5cc8c9b228f0251ac1/docs/demo/06-server-conflict-on-clean-profile.png) and resolves it with “Use my edit.” This uses synthetic users and simulated offline mode, not real devices or production data.
+
 ## Established projects: exact-revision reviewer paths
 
 | Flagship / scope | Source and negative scenario | Executed verification | What this does **not** prove |
