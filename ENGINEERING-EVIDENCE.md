@@ -2,6 +2,10 @@
 
 **Snapshot updated 27 November 2026 (WIB).** This is a dated evidence index, not a live CI dashboard. Default branch revisions were rechecked for the selected projects and the linked CI job conclusions were inspected for AgentProof, FieldSync, LedgerCore and the three earlier flagships. AgentProof links to the reviewed PR head; Speed-to-Lead is source-only in this snapshot. Test counts refer to dated project verification records, not a fresh rerun by the profile maintainer. The reviewable system is each linked repository at the stated revision, not the profile README.
 
+## 26 December 2026 update: an accepted write whose local checkpoint fails
+
+[FieldSync's reviewer quick paths](https://github.com/naraya07pedro-spec/fieldsync/blob/0c1c8c55b34ead75c41a68945fd76f1bb2f4da44/README.md#reviewer-quick-paths) now link directly to the [snapshot quota failure walkthrough](https://github.com/naraya07pedro-spec/fieldsync/blob/0c1c8c55b34ead75c41a68945fd76f1bb2f4da44/docs/demo.md#quick-reviewer-check-a-successful-write-with-a-failed-local-checkpoint). In the synthetic scenario, the server accepts an offline mutation before local snapshot persistence fails; the outbox remains pending, and the retry after reload must leave one task and one matching activity entry. [Post-merge verification job 160225615046](https://github.com/naraya07pedro-spec/fieldsync/actions/runs/51826628643/job/160225615046) passed on this documentation revision. The scenario models an injected Chromium storage fault, not a physical-device test or a guarantee against permanent browser storage loss.
+
 ## 25 December 2026 update: direct failure-path review
 
 These three default-branch revisions have independently confirmed successful post-merge CI jobs. The changes today improved reviewer documentation; they did not introduce new runtime capabilities. Follow a source test or walkthrough rather than relying solely on a badge.
